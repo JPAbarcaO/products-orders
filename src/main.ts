@@ -20,6 +20,6 @@ async function bootstrap() {
     })
   );
   await app.listen();
-  logger.log(`Application running on port ${env.port}`);
+  logger.log(`Orders Application running on port ${env.port}`);
 }
 bootstrap();
