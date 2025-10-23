@@ -8,10 +8,20 @@ import { env } from './config';
 async function bootstrap() {
   const logger = new Logger('OrderMs');
 
-  const app = await NestFactory.createMicroservice<MicroserviceOptions>(AppModule, {
-    transport: Transport.TCP,
-    options: { port: env.port },
-  });
+  // const app = await NestFactory.createMicroservice<MicroserviceOptions>(AppModule, {
+  //   transport: Transport.TCP,
+  //   options: { port: env.port },
+  // });
+
+   const app = await NestFactory.createMicroservice<MicroserviceOptions>(
+    AppModule,
+    {
+      transport: Transport.NATS,
+      options: {
+        servers: env.natsServers
+      }
+    }
+  );
 
   app.useGlobalPipes(
     new ValidationPipe({

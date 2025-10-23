@@ -1,22 +1,12 @@
 import { Module } from '@nestjs/common';
-import { OrdersService } from './orders.service';
+import { NatsModule } from 'src/transports/nats.module';
 import { OrdersController } from './orders.controller';
-import { ClientsModule, Transport } from '@nestjs/microservices';
-import { env, PRODUCT_SERVICE } from 'src/config';
+import { OrdersService } from './orders.service';
 
 @Module({
   controllers: [OrdersController],
   providers: [OrdersService],
-  imports: [ClientsModule.register([
-    {
-      name: PRODUCT_SERVICE,
-      transport: Transport.TCP,
-      options: {
-        host: env.productsMicroserviceHost,
-        port: env.productsMicroservicePort,
-      },
-    },
-  ])],
+  imports: [NatsModule],
 })
 
 export class OrdersModule { }
